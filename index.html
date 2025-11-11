@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Weimar Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="intro-popup" class="popup">
+    <div class="popup-content">
+      <span id="close-popup" class="close-btn">&times;</span>
+      <img src="images/videotutREALREAL.gif" class="popup-img" alt="">
+      
+      <h2>Welkom!</h2>
+      <p>
+        Dit is mijn interactieve kaart van Weimar!
+        Deze kaart dient eigenlijk als interactieve "overtuigingsbrief".
+        Zie de GIF hierboven om te zien hoe je het moet werken!
+      </p>
+    </div>
+  </div>
+
+    <div id="map-weimar" class="map-container">
+    <img src="images/WeimarMap (1).png" class="map" alt="Weimar Map">
+
+    <div class="landmark-overlay">
+
+         <div class="landmark" style="top: 92%; left: 51.7%;">
+        <div class="icon" data-title="Huis van Goethe" data-text="Ik vind al heel mijn leven kunst EN wetenschap interessant, maar moet vaak kiezen. Hier kan ik zien hoe die twee toch zijn kunnen overlappen, zoals bij deze opdracht waar ik heb kunnen programmeren EN zelf ook tekenen. Het is belangrijk voor mij om te zien hoe dit ook in het verleden werd gecombineerd (voor alle technologie)." data-tooltip-img = "images/house van goethe.jpg"></div>
+        <img src="images/Goethe's house-Photoroom.png" class="landmark-img" alt="Huis van Goethe">
+      </div>
+
+          <div class="landmark" style="top: 63.2%; left: 85.5%;">
+        <div class="icon" data-title="Hertog Anna Amalia Bibliotheek" data-text="Lezen is iets dat ik heel graag doe, zelf heb ik ook een kleine boekencollectie. Natuurlijk is die niets vergeleken met de massa’s oude kennis dat in deze bibliotheek zich bevind, en al dat met een prachtig interieur (en exterieur)." data-tooltip-img = "images/anna amalia library.jpg"></div>
+        <img src="images/Herzogin Anna Amalia Library-Photoroom.png" class="landmark-img" alt="Herzogin Anna Amalia Bib">
+      </div>
+
+          <div class="landmark" style="top: 31.3%; left: 12.5%;">
+        <div class="icon" data-title="Nationaltheater" data-text="Hier kan ik een culturele plaats, een theater, zien dat toch ook een symbool van democracy geworden is, en hoe het beide rollen nog steeds sterk meedraagt vandaag." data-tooltip-img = "images/national theater.jpg"></div>
+        <img src="images/Nationaltheater-Photoroom.png" class="landmark-img" alt="Nationaaltheater">
+      </div>
+
+          <div class="landmark" style="top: 40.7%; left: 62%;">
+        <div class="icon" data-title="Marktplatz" data-text="Een kijkje in het dagelijkse leven in Weimar, naast alle geschiedenis. Weimar heeft veel geschiedenis, tijdens het Interbellum en ervoor, maar Weimar heeft ook een NU, een hedendaagse bevolking met een gewoon leven. Hier kan ik een beeld krijgen van dit gewoon leven, om nog een completer beeld van de stad te krijgen." data-tooltip-img = "images/marktplatz.png"></div>
+        <img src="images/Marktplatz-Photoroom.png" class="landmark-img" alt="Marktplatz">
+      </div>
+
+          <div class="landmark" style="top: 48%; left: 86%;">
+        <div class="icon" data-title="Park an der Ilm" data-text="Een moment rust in een groene oase om te reflecteren over alles dat je hebt gezien. Deze trip zit vol informatie, waar ik heel veel van hou, maar het is nog steeds belangrijk om een moment te nemen om er echt bij still te staan en alles mentaal verwerken. Er is geen betere manier om dit te doen dan in een mooi park, omgeven door natuur." data-tooltip-img = "images/park an der ilm.jpg"></div>
+        <img src="images/Park_an_der_Ilm-removebg-preview.png" class="landmark-img" alt="Park an der Ilm">
+      </div>
+
+          <div class="landmark" style="top: 41%; left: 37.5%;">
+        <div class="icon" data-title="Weimar Haus" data-text="Een reis door honderden jaren geschiedenis van Weimar, een beeld krijgen van Weimar buiten de tijd tussen 2 oorlogen. Natuurlijk staat Weimar het meeste bekend voor hetgene waar het zijn naam aan heeft gegeven: het Weimarrepubliek. Maar Weimar heeft daarbuiten nog steeds geschiedenis, iets dat ik heel graag zou willen ontdekken." data-tooltip-img = "images/weimar haus.jpeg"></div>
+        <img src="images/Weimar Haus-Photoroom.png" class="landmark-img" alt="Weimair Haus">
+      </div>
+
+          <div class="landmark" style="top: 20.4%; left: 27.75%;">
+        <div class="icon" data-title="Weimar Republik Museum" data-text= "Hier kan ik leren over hoe een eerste democracy is opgebouwd, en waarom het beschermen vandaag nog steeds belangrijk is. Tijdens de lessen op school hebben we heel veel gezien over de eerste wereldoorlog en het interbellum erna, maar juist hoe het Weimarrepublik gesticht is, is iets waar we minder zijn op ingegaan (we hebben niet alle tijd natuurlijk). Hier kan ik deze tussenfase op een diepere manier begrijpen." data-tooltip-img = "images/weimar rep museum.jpg"></div>
+        <img src="images/Weimar Republik Museum-Photoroom.png" class="landmark-img" alt="Weimar Republik Museum">
+      </div>
+
+          <div class="landmark" style="top: 5%; left: 50%;">
+        <div class="icon icon-arrow-up" 
+         data-title="Eten" 
+         data-text="Ik moest ook eens kijken naar plaatsen om te eten in Weimar. Hoewel ze geen kaasbroodjeszaak hebben, moet ik zeggen dat dat niet eens uitmaakt omdat er zoveel andere opties zijn. Er zijn zoveel plaatsen waar ik zou kunnen genieten van Duits eten met een toffe groep mensen van meerdere scholen."
+          data-tooltip-img="images/resto.png">
+        </div>
+      </div>
+    
+
+            <div class="landmark" style="top: 76%; left: 7.8%;">
+        <div id="custom-trigger" class="icon icon-custom" data-target="custom-popup"></div>
+      </div>
+      
+            <div id="arrow-buchenwald" class="arrow arrow-top-left"></div>
+    </div>
+
+        <div id="tooltip">
+          <img id="tooltip-img" src="" alt="Landmark preview">
+          <div id="tooltip-text-container">
+           <h4 id="tooltip-title"></h4>
+           <p id="tooltip-body"></p>
+          </div>
+        </div>
+  </div>
+
+    <div id="custom-popup" class="speech-bubble-popup">
+      <div class="bubble-content">
+          <span id="close-about-popup" class="close-btn">&times;</span>
+          <div class="bubble-image-container">
+              <img src="images/nerdinhospital.jpg" alt="Custom Icon" class="bubble-img">
+          </div>
+          <div class="bubble-text-container">
+              <p class="bubble-heading">Over mij!</p>
+              <p>Ik ben Daphne Ramos van klas H675. Ik heb altijd heel veel van geschiedenis genoten en alle excursies die we ermee nemen. Deze zomer heb ik mijn grootouders van de VS meegenomen naar Ieper om de fietstocht met hun te doen, omdat ik oprecht gewoon hou van alles dat wij in de les nog meer in detail en vooral in het *echt* voor mij te zien. Ik denk dat Weimar de perfecte, groter schalige versie hiervan is.
+                Ik heb als ‘motivatiebrief’ deze website zelf gemaakt en de illustraties in de popups zelf getekend.Het dient als interactieve kaart waar op elke locatie een kleine motivatie staat, voor waarom ik persoonlijk naar deze plaats zou willen gaan!
+                Leerstof bijhalen is ook zeker geen probleem, ik kan overal studeren (zie foto hiernaast: wiskunde in een ziekenhuis eerder dit jaar!).</p>
+          </div>
+      </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

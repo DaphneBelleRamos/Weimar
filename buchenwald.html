@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buchenwald Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ✅ BUCHENWALD MAP -->
+  <div id="map-buchenwald" class="map-container">
+    <img src="images/BuchenwaldMap.png" class="map" alt="Buchenwald Map">
+
+    <div class="landmark-overlay">
+
+      <div class="landmark" style="top: 45%; left: 50%;">
+        <div class="icon" data-title="Buchenwald" data-text="Een herinnering aan de kost van haat, en de kosten ook rechtstreeks confronteren. Dit jaar zijn wij naar Breendonck geweest, iets dat echt bij mij is gebleven. Ik denk dat het ook belangrijk om te zien hoe zo een kampen verschillen en hoe ze hetzelfde zijn in verschillende gebieden. Ook al waren de realiteiten van de gevangen allemaal afschuwelijk, is het nog steeds belangrijk om te weten hoe ze anders waren, dat niet iedereen hetzelfde heeft meegemaakt."></div>
+        <img src="images/Bunchenwald-Photoroom.png" class="landmark-img" alt="Buchenwald">
+      </div>
+  
+      <!-- ✅ Return arrow -->
+     <div id="arrow-back" class="arrow arrow-bottom-right"></div>
+    </div>
+
+    <div id="tooltip">
+      <div id="tooltip-text-container">
+        <h4 id="tooltip-title"></h4>
+       <p id="tooltip-body"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: #f6f0e6;
+  color: #4a3b2d;
+}
+
+/* ---------- POPUP ---------- */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: #fff8ed;
+  padding: 20px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.popup-img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ---------- MAP LAYOUT ---------- */
+
+.map-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.map {
+  width: 85vw;
+  max-width: 1000px;
+  border: 2px solid #c4a67b;
+  border-radius: 8px;
+  position: relative; 
+  z-index: 1;
+}
+
+/* ---------- ICONS ---------- */
+.landmark-overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85vw;
+  max-width: 1000px;
+  height: 100%;
+  /* Stacking Context (must be higher than .map) */
+  z-index: 5;
+}
+
+.landmark {
+  position: absolute; /* <--- CRITICAL FIX */
+}
+
+/* ... existing CSS code ... */
+
+/* The rest of the .landmark-img and .icon styles follow after this */
+.landmark-img {
+  max-width: 160px;
+  max-height: 160px;
+  width: auto;  /* Ensures width scales proportionally */
+  height: auto;
+
+  display: block;
+
+  position: absolute;
+  
+  /* Anchors image to the top-left of the landmark div */
+  top: 0; 
+  left: 0;
+  /* Shifts the image up (100% of its height) and left (50% of its width) */
+  transform: translate(-50%, -100%);
+  
+  /* Stacking */
+  z-index: 5;
+
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* The red dot below each building */
+.icon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #b30000;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  top: 0;             /* places the dot below the image */
+  left: 0;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+
+
+/* When hovering over the dot -> enlarge the image */
+.icon:hover + .landmark-img,
+.landmark:hover .landmark-img {
+  transform: translate(-50%, -100%) scale(1.2);
+}
+
+/* ---------- TOOLTIP ---------- */
+
+#tooltip {
+  position: absolute;
+  display: none;
+  max-width: 600px;
+  max-height: 300px;
+  background: #fff9e8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #c1a276;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  z-index: 100;
+
+  flex-direction: row;
+  align-items: flex-start; /* Aligns items to the top */
+  pointer-events: none;
+}
+
+#tooltip-img {
+  width: 40%; /* "a little under half" */
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 4px; /* A little rounded corner */
+  margin-right: 10px; /* Space between image and text */
+}
+
+#tooltip-text-container {
+  flex: 1;
+}
+
+#tooltip-title {
+  color: #b30000; /* The red you're using elsewhere */
+  font-size: 1.1em;
+  font-weight: bold;
+  margin: 0 0 5px 0; /* No top margin, 5px bottom margin */
+}
+
+#tooltip-body {
+  margin: 0; /* Removes default paragraph spacing */
+  font-size: 0.95em; /* The font size you had before */
+}
+
+/* ---------- ARROWS ---------- */
+
+.arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  cursor: pointer;
+}
+
+/* Top-left arrow pointing NORTHWEST (↖️) */
+.arrow-top-left {
+  top: 5%;
+  left: 3%;
+  border-width: 25px 25px 0 0;
+  border-color: #b30000 transparent transparent transparent;
+}
+
+/* Bottom-right arrow pointing SOUTHEAST (↘️) */
+.arrow-bottom-right {
+  bottom: 5%;
+  right: 3%;
+  border-width: 0 0 25px 25px;
+  border-color: transparent transparent #b30000 transparent;
+}
+
+/* WeimarReis VERSION2/style.css */
+
+/* Add these new rules at the bottom of the file */
+
+/* ---------- NEW SPEECH BUBBLE POPUP ---------- */
+
+.speech-bubble-popup {
+    /* Position the popup relatively to the viewport */
+    position: fixed; 
+    top: 45%; /* Start position */
+    left: 40%;
+    transform: translateX(-50%);
+    width: 750px; /* Fixed width for the two-column layout */
+    z-index: 500; /* High Z-index, below the intro popup (999) */
+    display: none; /* Starts hidden */
+    
+    /* Optional: Small animation for smoothness */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.speech-bubble-popup.active {
+    display: block;
+    opacity: 1;
+}
+
+.bubble-content {
+    background: #fff8ed; /* Match popup background */
+    border: 2px solid #c4a67b; /* Match map border */
+    border-radius: 8px;
+    padding: 6px;
+    display: flex; /* Activate flex for the two-column layout */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative; /* Needed for the pointer arrow */
+}
+
+/* Left Third for Image */
+.bubble-image-container {
+    width: 30%; /* Left third */
+    padding-right: 6px;
+}
+
+.bubble-img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Right Two-Thirds for Text */
+.bubble-text-container {
+    width: 80%; /* Right two-thirds */
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.bubble-heading {
+    margin-top: 0;
+    font-weight: bold;
+    font-size: 1.3em;
+    color: #b30000;
+}
+
+.icon-custom {
+  /* Replace the red dot with the background image */
+  background: url('images/littlemesuncentercompass.png'); /* Use the image from the popup */
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+  
+  /* Resetting dot properties */
+  border: none;
+  border-radius: 0; 
+  width: 38px;
+  height: 38px; 
+}
+
+/* FOOD ARROW */
+.icon-arrow-up {
+  /* Reset the red dot styles */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  
+  /* Make the arrow shape (pointing up) */
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;  /* Controls width */
+  border-right: 15px solid transparent; /* Controls width */
+  border-bottom: 25px solid #b30000;   /* Controls height and color */
+  
+  /* Re-center the arrow on its coordinates */
+  transform: translate(-50%, -50%);
+}
